@@ -175,6 +175,17 @@ public abstract class DefaultCodegenConfig implements CodegenConfig {
         return cliOptions;
     }
 
+
+    // a map to store the mapping between inline schema and the name provided by the user
+    protected Map<String, String> inlineSchemaNameMapping = new HashMap<>();
+    // a map to store the inline schema naming conventions
+    protected Map<String, String> inlineSchemaOption = new HashMap<>();
+    public Map<String, String> inlineSchemaOption() {
+        return inlineSchemaOption;
+    }
+    public Map<String, String> inlineSchemaNameMapping() {
+        return inlineSchemaNameMapping;
+    }
     public void processOpts() {
         if (additionalProperties.containsKey(CodegenConstants.TEMPLATE_DIR)) {
             this.customTemplateDir = additionalProperties.get(CodegenConstants.TEMPLATE_DIR).toString();
@@ -1319,6 +1330,7 @@ public abstract class DefaultCodegenConfig implements CodegenConfig {
      * @return Codegen Model object
      */
     public CodegenModel fromModel(String name, Schema schema, Map<String, Schema> allDefinitions) {
+        LOGGER.info("fromModel start");
         if (typeAliases == null) {
             // Only do this once during first call
             typeAliases = getAllAliases(allDefinitions);
@@ -1372,6 +1384,8 @@ public abstract class DefaultCodegenConfig implements CodegenConfig {
                 codegenModel.allVars = new ArrayList<CodegenProperty>();
                 int modelImplCnt = 0; // only one inline object allowed in a ComposedModel
                 if(composed.getAllOf() != null) {
+                    LOGGER.info("composed composed here start process//: " + composed.getAllOf());
+
                     for (Schema innerModel : composed.getAllOf()) {
                         if (codegenModel.discriminator == null) {
                             codegenModel.discriminator = innerModel
@@ -1490,6 +1504,7 @@ public abstract class DefaultCodegenConfig implements CodegenConfig {
                 postProcessModelProperty(codegenModel, prop);
             }
         }
+        LOGGER.info("fromModel codegenModel: "+codegenModel);
 
         return codegenModel;
     }
@@ -4495,6 +4510,9 @@ public abstract class DefaultCodegenConfig implements CodegenConfig {
     public ISchemaHandler getSchemaHandler() {
         return new SchemaHandler(this);
     }
+
+
+
 
     public OpenAPI getOpenAPI() {
         return this.openAPI;

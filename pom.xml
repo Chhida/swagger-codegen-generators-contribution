@@ -8,7 +8,7 @@
     <name>swagger-codegen-generators</name>
     <description>swagger-codegen-generators</description>
     <url>https://github.com/swagger-api/swagger-codegen-generators</url>
-    <version>1.0.58</version>
+    <version>1.0.59</version>
     <packaging>jar</packaging>
     <scm>
         <connection>scm:git:git@github.com:swagger-api/swagger-codegen-generators.git</connection>
@@ -39,6 +39,25 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.10.1</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                    <annotationProcessors>
+                        lombok.launch.AnnotationProcessorHider$AnnotationProcessor,lombok.launch.AnnotationProcessorHider$ClaimingProcessor,javaslang.match.PatternsProcessor
+                    </annotationProcessors>
+                    <annotationProcessorPaths>
+                        <processorPath>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </processorPath>
+                        <processorPath>
+                            <groupId>org.jetbrains.kotlin</groupId>
+                            <artifactId>kotlin-compiler-embeddable</artifactId>
+                            <version>${kotlin-compiler-embeddable.version}</version>
+                        </processorPath>
+                    </annotationProcessorPaths>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -335,6 +354,11 @@
             <version>5.17.0</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+        </dependency>
     </dependencies>
     <properties>
         <maven.compiler.release>8</maven.compiler.release>
@@ -357,6 +381,10 @@
         <jmockit-version>1.49</jmockit-version>
         <reflections-version>0.10.2</reflections-version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <lombok.version>1.18.38</lombok.version>
+        <kotlin-compiler-embeddable.version>1.6.21</kotlin-compiler-embeddable.version>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
     </properties>
 
 </project>

@@ -14,8 +14,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class SchemaHandler implements ISchemaHandler {
+    protected static final Logger LOGGER = LoggerFactory.getLogger(DefaultCodegenConfig.class);
 
     public static final String ALL_OF_PREFFIX = "AllOf";
     public static final String ONE_OF_PREFFIX = "OneOf";
@@ -31,6 +34,7 @@ public class SchemaHandler implements ISchemaHandler {
 
     @Override
     public void processComposedSchemas(CodegenModel codegenModel, Schema schema, Map<String, CodegenModel> allModels) {
+        LOGGER.info("Processing composed Schemas: "+codegenModel);
         if (schema instanceof ComposedSchema) {
             this.addComposedModel(this.processComposedSchema(codegenModel, (ComposedSchema) schema, allModels));
         }
